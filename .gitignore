@@ -1,0 +1,12 @@
+.env
+.pgdata/
+*.log
+node_modules/
+dist/
+.atlasdb/
+.env.local
+.mail/
+*.wav
+.backups/
+.audio-cache/
+!audio-lab/examples/*.wav

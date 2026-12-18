@@ -1,0 +1,32 @@
+{
+  "name": "ses-atlasi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "node --env-file-if-exists=.env.local server.ts",
+    "test": "node --test unit.mjs test.mjs",
+    "test:audio": "node audio-lab/benchmark.mjs",
+    "test:recorder": "node audio-lab/browser-check.mjs",
+    "prepare:audio": "node audio-lab/fetch.mjs && node audio-lab/prepare.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "express": "^5.3.0",
+    "lucide-react": "^1.93.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "mpg123-decoder": "^1.0.3",
+    "prettier": "^3.10.3"
+  }
+}
