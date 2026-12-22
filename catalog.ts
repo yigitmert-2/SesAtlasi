@@ -1,7 +1,7 @@
 import type { Express } from 'express'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { request, credits, uuid, headers } from './brainz.ts'
+import { request, credits, uuid, headers, credited, writers } from './brainz.ts'
 export type Query = (sql: string, args?: unknown[]) => Promise<any[]>
 type Item = {
   mbid: string
@@ -145,6 +145,34 @@ export function online(app: Express, query: Query) {
       res.set('Cache-Control', 'private, max-age=86400').type('image/jpeg').send(image)
     } catch {
       res.sendStatus(503)
+    }
+  })
+  // Looked up once per song when its page opens. An empty answer is retried after 30 days.
+  const stale = `(credits_checked is null or (composer is null and lyricist is null and
+   credits_checked<=now()-interval '30 days'))`
+  const saved = async (id: number) =>
+    (await query('select composer,lyricist from works where id=$1', [id]))[0]
+  app.get('/api/credits/:id', async (req, res) => {
+    const id = Number(req.params.id)
+    if (!Number.isSafeInteger(id)) return res.sendStatus(404)
+    const [work] = await query(
+      `select mbid,${stale} as stale from works where id=$1 and kind='Şarkı'`,
+      [id],
+    )
+    if (!work) return res.status(404).json('Eser bulunamadı.')
+    if (!work.stale || !work.mbid) return res.json(await saved(id))
+    try {
+      const found = writers(await credited(work.mbid))
+      // If an editor saved the song while the request waited, keep the editor's values.
+      const [row] = await query(
+        `update works set composer=$2,lyricist=$3,credits_checked=now()
+     where id=$1 and ${stale} returning composer,lyricist`,
+        [id, found.composer, found.lyricist],
+      )
+      res.json(row ?? (await saved(id)))
+    } catch (e) {
+      console.warn('Söz ve müzik araması başarısız:', (e as Error).message)
+      res.status(503).json('Söz ve müzik bilgisi şu an alınamadı.')
     }
   })
   app.post('/api/music', async (req, res) => {

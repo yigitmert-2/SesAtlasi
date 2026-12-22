@@ -225,7 +225,7 @@ app.post('/api/update', async (req, res) => {
   const valid = (s: unknown, max: number) => typeof s === 'string' && s.trim() && s.length <= max
   if (!['rating', 'review', 'saved'].includes(action)) {
     if (
-      (['publish', 'hide', 'reject', 'draft', 'reference'].includes(action) && u.role !== 'editor') ||
+      (['publish', 'hide', 'reject', 'draft', 'reference', 'credits'].includes(action) && u.role !== 'editor') ||
       (['resolve', 'suspend', 'removeMember'].includes(action) && u.role !== 'admin')
     )
       return res.status(403).json('Yetkiniz yok.')

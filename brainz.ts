@@ -45,6 +45,24 @@ export const request = makeQueue()
 export function credits(item: any): string {
   return (item['artist-credit'] ?? []).map((c: any) => c.name + (c.joinphrase ?? '')).join('')
 }
+// Composer and lyricist belong to the linked work, not to the recording itself.
+// MusicBrainz uses "writer" when the split is unknown, so it counts for both roles.
+export function writers(recording: any) {
+  const found: Record<string, string[]> = { composer: [], lyricist: [] }
+  for (const link of recording.relations ?? []) {
+    if (link.type !== 'performance' || !link.work) continue
+    for (const r of link.work.relations ?? []) {
+      const name = r['target-type'] === 'artist' && r.artist?.name?.trim()
+      if (!name) continue
+      for (const role of r.type === 'writer' ? ['composer', 'lyricist'] : [r.type])
+        if (found[role] && !found[role].includes(name)) found[role].push(name)
+    }
+  }
+  const text = (names: string[]) => names.join(', ').slice(0, 200) || null
+  return { composer: text(found.composer), lyricist: text(found.lyricist) }
+}
+export const credited = (mbid: string) =>
+  request('recording/' + mbid + '?inc=work-rels+work-level-rels+artist-rels&fmt=json')
 export const release = (id: string) =>
   request('release/' + id + '?inc=recordings+release-groups+artist-credits&fmt=json')
 export function simplify(r: any, genre: string) {

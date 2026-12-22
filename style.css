@@ -293,6 +293,13 @@ strong {
 .detail h1 {
   font-size: clamp(32px, 4vw, 54px);
 }
+.writers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
 .row {
   gap: 6px;
   margin: 18px 0;

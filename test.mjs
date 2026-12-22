@@ -222,10 +222,22 @@ test('SesAtlası API ve yetki kontrolü', { timeout: 20000 }, async (t) => {
   })
   const suggestion = (await catalog()).stories.find((s) => s.title === 'Test').id
   await update('publish', 'Onay', 403, suggestion)
+  await request('update', { action: 'credits', id: 1, composer: 'Üye', lyricist: '' }, 403)
   await request('auth', { action: 'logout' })
   assert.equal((await catalog()).stories.length, 1)
   await request('auth', { ...fields, name: 'editor', email: 'editor@example.org' })
   await client.query('update ' + schema + ".members set role='editor' where name='editor'")
+  await request('update', { action: 'credits', id: 1, composer: ' Barış Manço ', lyricist: '' })
+  const song = (await catalog()).works.find((w) => w.id === 1)
+  assert.equal(song.composer, 'Barış Manço')
+  assert.equal(song.lyricist, null)
+  // A saved value is served from the database without asking MusicBrainz.
+  assert.deepEqual(await request('credits/1'), { composer: 'Barış Manço', lyricist: null })
+  const album = (await catalog()).works.find((w) => w.kind === 'Albüm').id
+  await request('update', { action: 'credits', id: album, composer: 'A', lyricist: 'B' }, 400)
+  await request('update', { action: 'credits', id: 1, composer: 'x'.repeat(201), lyricist: '' }, 400)
+  await request('update', { action: 'credits', id: 1, composer: 5, lyricist: '' }, 400)
+  await request('credits/' + album, undefined, 404)
   await update('rename', 'Benim', 400)
   await update('dropList', null, 400)
   await request('update', { action: 'entry', id: 1, work: 1, value: false }, 400)

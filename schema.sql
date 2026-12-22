@@ -92,3 +92,5 @@ create table if not exists audd_slots(
   used_at timestamptz not null default '-infinity'
 );
 insert into audd_slots(slot) select generate_series(1,10) on conflict do nothing;
+alter table works add column if not exists composer text,add column if not exists lyricist text,
+ add column if not exists credits_checked timestamptz;
