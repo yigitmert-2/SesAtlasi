@@ -87,3 +87,8 @@ create index if not exists work_stories on stories(work);
 delete from art_cache where image is null and release_id='d520df6b-1266-31f8-a431-391ec6568894' and not exists(select from app_seeds where name='cover-group'); insert into app_seeds values('cover-group') on conflict do nothing;
 create table if not exists fingerprints(work int primary key references works on delete cascade, frames jsonb not null);
 alter table works add column if not exists audio_source text;
+create table if not exists audd_slots(
+  slot smallint primary key check(slot between 1 and 10),
+  used_at timestamptz not null default '-infinity'
+);
+insert into audd_slots(slot) select generate_series(1,10) on conflict do nothing;

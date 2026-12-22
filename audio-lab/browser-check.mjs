@@ -28,7 +28,7 @@ app.get('/', (_, res) =>
 <ul>${[...queries.slice(0, 4), queries[60]].map((x) => '<li><a href="' + x.url + '">' + x.title + '</a></li>').join('')}</ul>
 <script type="module">
 import {decode} from './decode'
-import {recordSample} from './capture'
+import {recordSample,monitorInput} from './capture'
 import {match} from './fingerprint'
 const button=document.querySelector('button')
 const out=document.querySelector('pre')
@@ -55,12 +55,22 @@ button.onclick=async()=>{
   source.buffer=await ctx.decodeAudioData(await wav.arrayBuffer())
   source.connect(dest)
   print('Sanal mikrofon akışı kaydediliyor…')
-  const blob=await recordSample(new AbortController().signal,()=>source.start(0,1.21),{getUserMedia:async()=>dest.stream})
+  let peak=0, last=6, quiet=false
+  const blob=await recordSample(new AbortController().signal,stream=>{
+    source.start(ctx.currentTime+1.8,1.21)
+    return monitorInput(stream,m=>{
+      if(m.quiet) quiet=true
+      peak=Math.max(peak,m.level??0)
+      last=m.seconds
+    })
+  },{getUserMedia:async()=>dest.stream})
   source.stop()
   const id=match(await decode(blob,true),library)
   const success=id===1&&dest.stream.getTracks().every(t=>t.readyState==='ended')
   print((success?'Geçti':'Hata')+' · '+blob.type+' · '+(library[id-1]?.title||'Eşleşme yok'))
-  print('Sonuç '+(passed+Number(success))+'/6')
+  const ok=quiet&&peak>15&&last<=1
+  print((ok?'Geçti':'Hata')+' · düşük ses uyarısı '+quiet+' · en yüksek seviye '+peak+' · kalan saniye '+last)
+  print('Sonuç '+(passed+Number(success)+Number(ok))+'/7')
  }catch(e){print(e.name+' '+e.message)}
  finally{await ctx.close();button.disabled=false}
 }

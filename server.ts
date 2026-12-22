@@ -1,4 +1,5 @@
 import { seedRecognition } from './audio-seed.ts'
+import { registerAudD } from './audd.ts'
 import { change, extra } from './community.ts'
 import { mkdir, writeFile, readdir, unlink, stat } from 'node:fs/promises'
 import { online, pilot } from './catalog.ts'
@@ -79,7 +80,8 @@ app.use('/api', async (req, res, next) => {
   res.set('Cache-Control', 'no-store')
   if (
     req.method !== 'GET' &&
-    (!req.is('json') || (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host))
+    ((req.path === '/audd' ? !req.is('application/octet-stream') : !req.is('json')) ||
+      (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host))
   )
     return res.sendStatus(403)
   const token = digest(req.headers.cookie?.match(/(?:^|; )atlas=([a-f0-9]{64})/)?.[1] ?? '')
@@ -94,6 +96,7 @@ app.use('/api', async (req, res, next) => {
   next()
 })
 online(app, query)
+registerAudD(app, query)
 const attempts = new Map<string, number[]>()
 app.post('/api/auth', async (req, res) => {
   const { action, password, name } = req.body

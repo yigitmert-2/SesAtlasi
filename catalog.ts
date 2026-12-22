@@ -152,8 +152,10 @@ export function online(app: Express, query: Query) {
       .normalize('NFC')
       .trim()
     const album = req.body.kind === 'Albüm'
+    const artist =
+      !album && typeof req.body.artist === 'string' ? req.body.artist.trim().slice(0, 100) : ''
     const key = createHash('sha256')
-      .update(JSON.stringify([album, term]))
+      .update(JSON.stringify(artist ? [album, term, artist] : [album, term]))
       .digest('hex')
     if (term.length < 2 || term.length > 100 || !fold(term))
       return res.status(400).json('En az iki karakterle bir arama yapın.')
@@ -163,7 +165,9 @@ export function online(app: Express, query: Query) {
       const type = album ? 'release-group' : 'recording'
       const title = album ? 'releasegroup' : 'recording'
       const clean = term.replace(/[^\p{L}\p{N} ]/gu, ' ').trim()
-      const search = '(' + title + ':"' + clean + '" OR artist:"' + clean + '")'
+      const search = artist
+        ? 'recording:"' + clean + '" AND artist:"' + artist.replace(/[^\p{L}\p{N} ]/gu, ' ').trim() + '"'
+        : '(' + title + ':"' + clean + '" OR artist:"' + clean + '")'
       try {
         const data = await request(
           type + '?' + new URLSearchParams({ query: search, limit: '24', fmt: 'json' }),

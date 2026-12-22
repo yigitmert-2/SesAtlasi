@@ -1,0 +1,122 @@
+[
+  {
+    "artist": "Bandista",
+    "title": "İnkârın Şarkısı",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-01-inkarin-sarkisi.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Inkarin Sarkisi",
+      "album": "Daima!"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Her Günün Şarkısı",
+    "url": "https://bandista.org/wp-content/uploads/2022/08/bANDiSTA-LA-01-HerGununSarkisi.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Her Günün Şarkısı",
+      "album": "LA"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Hoşçakal",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-02-hoscakal.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Hoscakal",
+      "album": "Daima!"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Mesele A",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-03-mesele-a.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Mesele/A",
+      "album": "Daima!"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Selam Size",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-05-selam-size.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Selam Size",
+      "album": "Selam Size"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Kara Kızıl ve Sair",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-06-kara-kizil-ve-sair.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Kara, Kizil Ve Sair (feat. Enzo Ikah)",
+      "album": "Daima!"
+    },
+    "correct": false
+  },
+  {
+    "artist": "Bandista",
+    "title": "Filistin Oleyi",
+    "url": "https://bandista.org/wp-content/uploads/2022/08/bANDiSTA-LA-02-FilistinOleyi.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Filistin Oleyi",
+      "album": "LA"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Rasta Semahı",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-07-rasta-semahi.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Rasta Semahi",
+      "album": "Daima!"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Her Yerin Şarkısı",
+    "url": "https://bandista.org/wp-content/uploads/2019/01/bANDiSTA-daima-08-her-yerin-sarkisi.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Her Yerin Sarkisi",
+      "album": "Daima!"
+    },
+    "correct": true
+  },
+  {
+    "artist": "Bandista",
+    "title": "Biber Oleyi",
+    "url": "https://bandista.org/wp-content/uploads/2022/08/bANDiSTA-LA-04-BiberOleyi.mp3",
+    "local": null,
+    "result": {
+      "artist": "Bandista",
+      "title": "Biber Oleyi",
+      "album": "LA"
+    },
+    "correct": true
+  }
+]

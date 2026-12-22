@@ -3,6 +3,19 @@ import assert from 'node:assert/strict'
 import { rate, fingerprint, queryPrint, match } from './fingerprint.ts'
 import { makeQueue } from './brainz.ts'
 import { results } from './catalog.ts'
+import { identify } from './audd.ts'
+test('AudD eşleşme yok, kota ve servis hatalarını ayırt eder, tekrar denemez', async () => {
+  let calls = 0
+  const run = (data) =>
+    identify(Buffer.alloc(96000), async () => {
+      calls++
+      return Response.json(data)
+    })
+  assert.equal(await run({ status: 'success', result: null }), null)
+  await assert.rejects(run({ status: 'error', error: { error_code: 901 } }), /sınırına/)
+  await assert.rejects(run({ status: 'error', error: { error_code: 900 } }), /kullanılamıyor/)
+  assert.equal(calls, 3)
+})
 test('Kısa ses parmak izi, zaman kayması, sessiz ve katalog dışı giriş', () => {
   const signal = (k) =>
     Float32Array.from({ length: rate * 13 }, (_, n) => {
@@ -55,7 +68,33 @@ test('MusicBrainz sanatçı ve albüm ayrımı', () => {
   assert.deepEqual(results({ recordings: [{ ...row, releases: [] }] }), [])
 })
 
-import { recordSample, captureError } from './capture.ts'
+import { recordSample, captureError, monitorInput, inputLevel } from './capture.ts'
+test('Sessizlik, düşük sinyal ve tam ölçekli ses farklı seviyelerde gösterilir', () => {
+  assert.equal(inputLevel(new Float32Array(128)), 0)
+  assert.equal(inputLevel(new Float32Array([0.1, -0.1])), 67)
+  assert.equal(inputLevel(new Float32Array([1, -1])), 100)
+  assert.ok(inputLevel(new Float32Array([0.002])) < 15)
+})
+test('Ses analiz desteği olmadan geri sayım çalışır ve kayıt sonunda sayaç durur', async () => {
+  const { devices, Recorder } = fakeMic()
+  const readings = []
+  let stopped = false
+  await recordSample(
+    new AbortController().signal,
+    (stream) => {
+      const stop = monitorInput(stream, (m) => readings.push(m))
+      return () => {
+        stop()
+        stopped = true
+      }
+    },
+    devices,
+    Recorder,
+    5,
+  )
+  assert.equal(stopped, true)
+  assert.deepEqual(readings, [{ seconds: 6, level: null, quiet: false }])
+})
 function fakeMic() {
   let stops = 0
   const stream = { getTracks: () => [{ stop: () => stops++ }] }
@@ -108,12 +147,16 @@ test('İptal hem izin beklerken hem kayıt sırasında mikrofonu kapatır', asyn
   for (const early of [true, false]) {
     const ctrl = new AbortController()
     const { devices, Recorder, stops } = fakeMic()
-    let started = false
+    let started = false,
+      cleaned = false
     const p = recordSample(
       ctrl.signal,
       () => {
         started = true
         queueMicrotask(() => ctrl.abort())
+        return () => {
+          cleaned = true
+        }
       },
       devices,
       Recorder,
@@ -122,6 +165,7 @@ test('İptal hem izin beklerken hem kayıt sırasında mikrofonu kapatır', asyn
     if (early) ctrl.abort()
     await assert.rejects(p, { name: 'AbortError' })
     assert.equal(started, !early)
+    assert.equal(cleaned, !early)
     assert.equal(stops(), 1)
   }
 })

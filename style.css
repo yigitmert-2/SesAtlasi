@@ -677,8 +677,8 @@ section[tabindex='-1']:focus {
 }
 .orb {
   border-radius: 50%;
-  width: 88px;
-  height: 88px;
+  width: 118px;
+  height: 118px;
   display: grid;
   place-items: center;
   background: linear-gradient(145deg, #e5ceff, #a173ff);
@@ -686,6 +686,66 @@ section[tabindex='-1']:focus {
   box-shadow:
     0 0 0 9px #ffffff0c,
     0 0 0 21px #ffffff08;
+}
+.orb:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.orb:hover,
+.orb:hover svg {
+  color: #23133c;
+}
+.orb:enabled:hover {
+  box-shadow:
+    0 0 0 12px #ffffff14,
+    0 0 0 25px #c8a5ff18;
+}
+.listen {
+  padding-top: 62px;
+}
+.listen .pill {
+  justify-content: center;
+}
+.quota-note {
+  text-align: center;
+  font-size: 13px;
+  color: #bbb2cc;
+  margin: 18px 0 28px;
+}
+.confirm-audio .pill {
+  margin: auto;
+}
+.confirm-audio .sound-actions {
+  margin-top: 18px;
+}
+.test-catalog summary span {
+  float: right;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 14px;
+}
+.match-result {
+  max-width: 100%;
+}
+.match-result small {
+  margin-top: 4px;
+}
+.match-result strong {
+  white-space: normal;
+}
+.song-answer {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  color: white;
+}
+.match-result .mini {
+  flex: none;
+}
+.match-result .mini .record-art svg {
+  width: 20%;
 }
 .orb.listening {
   animation: breathe 1.2s infinite alternate;
@@ -740,6 +800,20 @@ section[tabindex='-1']:focus {
 }
 .match-result strong {
   margin: 0;
+}
+.mic-level {
+  width: min(240px, 90%);
+  color: #d8cbe7;
+}
+.mic-level [role='meter'] {
+  background: #ffffff25;
+  height: 18px;
+  margin-top: 8px;
+  mask-image: repeating-linear-gradient(to right, black 0 5px, transparent 5px 8px);
+}
+.mic-level [role='meter'] div {
+  height: 100%;
+  background: linear-gradient(90deg, #bc93ff, #eadbff);
 }
 .timeline {
   margin: 16px 0;

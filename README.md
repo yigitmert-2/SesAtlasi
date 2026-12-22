@@ -46,16 +46,31 @@ node role.mjs editorDeneme member
 
 ## Şarkıyı tanı
 
-[SesAtlası](http://127.0.0.1:5173) içinde üst çubuktaki mikrofon simgesini seçin. Üyelik, tanıma hizmeti veya API anahtarı gerekmez. Başlangıç kataloğunda Kevin MacLeod'un 60 kaydının **ilk 16 saniyesi** bulunur. MusicBrainz'den alınan sanatçı, albüm veya kapak verisi tek başına sesle tanıma sağlamaz.
+[SesAtlası](http://127.0.0.1:5173) içinde üst çubuktaki mikrofon simgesini seçin. Yerel eşleştirme için üyelik veya API anahtarı gerekmez. AudD ile arama isteğe bağlıdır. Başlangıç kataloğunda Kevin MacLeod'un 60 kaydının **ilk 16 saniyesi** bulunur. MusicBrainz'den alınan sanatçı, albüm veya kapak verisi tek başına sesle tanıma sağlamaz.
 
-- **Hazır parmak iziyle dene** dört izinli kayıttan birinin gürültülü ve yankılı kesitine ait parmak izini gerçek katalogla karşılaştırır. Mikrofon açılmaz.
+- **Test kataloğu** içindeki **Hazır parmak iziyle dene** dört izinli kayıttan birinin gürültülü ve yankılı kesitine ait parmak izini gerçek katalogla karşılaştırır. Mikrofon açılmaz.
 - **Dosyadan tanı** ile [sample-1.wav](audio-lab/examples/sample-1.wav) seçildiğinde Monkeys Spinning Monkeys bulunmalıdır. [outside.wav](audio-lab/examples/outside.wav) katalog dışı kontroldür. Tarayıcının çözebildiği 3–90 saniyelik, en fazla 18 MB dosyanın ilk 6 saniyesi kullanılır.
 - **Mikrofonla tanı** seçeneğinde izin verip kayıt başladığında diğer bir cihazdan [örneklerden](audio-lab/examples/) birini çalın. Mikrofon erişimi için localhost, 127.0.0.1 veya HTTPS gerekir. Dinleme altı saniye sürer. İptal, sayfa değişimi ve kayıt sonu mikrofon akışını kapatır. İzin vermeyen kullanıcı dosyadan veya metinle arayabilir.
+- Kayıt sırasında geri sayım ve tarayıcı destekliyorsa mikrofon seviyesi görünür. Seviye 1,2 saniye boyunca çok düşük kalırsa uyarı çıkar. Gösterge dijital sinyalin göreli düzeyini ölçer. Ortam gürültüsü de göstergeyi yükseltebilir.
 - Sonuçtan eser sayfasına geçilebilir. Tanıma kataloğu aranabilir. **Kaynak** bağlantısı arşivdeki özgün kaydı ayrı sekmede açar. Uygulama tam müzik dosyası barındırmaz.
 
-Mikrofon ve dosya sorguları tarayıcı belleğinde işlenir. Kullanıcının sesi veya sorgu parmak izi sunucuya gönderilmez. İstemci eşleştirme sırasında kayıtlı referans parmak izlerini indirir. Dört frekans bandındaki tepe noktaları farklı zaman kaymalarında karşılaştırılır. Sessiz giriş, zayıf eşleşme ve birbirine çok yakın adaylar için eser önerilmez.
+Mikrofon ve dosya sorguları tarayıcı belleğinde işlenir. Yerel aramada kullanıcının sesi veya sorgu parmak izi sunucuya gönderilmez. İstemci eşleştirme sırasında kayıtlı referans parmak izlerini indirir. Dört frekans bandındaki tepe noktaları farklı zaman kaymalarında karşılaştırılır. Sessiz giriş, zayıf eşleşme ve birbirine çok yakın adaylar için eser önerilmez.
 
 Editör, şarkı sayfasında kullanım hakkını onayladığı 10–90 saniyelik bir kayıt seçerek referans ekleyebilir veya kaldırabilir. Eser başına bir referans saklanır. Yalnızca editörün kaydettiği parmak izi sunucuda tutulur ve ziyaretçilere açılır. Kurulumda başlangıç verisi bir kez eklenir. Silinen referanslar sunucunun yeniden başlatılmasıyla geri gelmez.
+
+### AudD ile isteğe bağlı arama
+
+Yerel arama sonuç vermezse ve ücretsiz hak varsa her kesit için ayrı onay istenir. **Bir kez gönder** seçilince tarayıcı ilk 3–6 saniyeyi 8 kHz, 16 bit, tek kanallı sese dönüştürüp yerel sunucuya iletir. Sunucu yalnızca bu kesiti WAV olarak AudD’ye gönderir. Dosya adı ve etiketler aktarılmaz. Çevredeki konuşmalar kayda girebilir. İzin olmayan sesleri göndermeyin. **Gönderme** ile, ekrandan çıkıldığında veya onay için 60 saniye geçince uygulama bekleyen örneği bırakır. SesAtlası bu sesi diske veya veritabanına kaydetmez. Harici işleme AudD’nin koşullarına tabidir.
+
+[AudD standart tanıma](https://docs.audd.io/) için yalnızca herkese açık `test` anahtarı kullanılır. Hesap, kart, özel anahtar, ücretli yedek servis veya otomatik tekrar yoktur. Bu kurulumun tamamı son 24 saatte en fazla 10 gönderim yapabilir. Sunucu her deneme için göndermeden önce PostgreSQL’de bir zaman damgası ayırır. Başarısız istekler de sayılır. Sunucuyu yeniden başlatmak kotayı sıfırlamaz. Görünen zaman yerel sınırla ilgilidir. AudD kendi limitini daha erken uygulayabilir.
+
+AudD sonucunun sanatçısı ve başlığı katalogdaki bir şarkıyla eşleşirse eser sayfası açılabilir. Diğer sonuçları **MusicBrainz’de ara** ile sanatçı ve başlığa göre arayıp doğru sürümü seçin. Eserde varsa kapak ve yayımlanmış hikâyeler gösterilir.
+
+### Türkçe kayıt denemesi
+
+Bandista’nın [Daima!](https://bandista.org/album/daima/) ve [LA](https://bandista.org/album/la/) albümlerinden 10 ayrı kaydın altışar saniyelik kesitleri denendi. Yerel katalog eşleşme vermedi. AudD 10 yanıt verdi. Türkçe karakterler ve noktalama normalleştirilerek yapılan sanatçı ve eser adı denetimi 9/10 oldu. Kalan yanıtta aynı eser konuk sanatçı bilgisiyle döndü (Kara, Kizil Ve Sair feat. Enzo Ikah). [Sonuç dosyası](audio-lab/turkish-results.json) otomatik karşılaştırmayı korur. Bunlar tek grubun doğrudan dijital kayıtlarıdır. Sonuçlar diğer sanatçıları ve ortamdan mikrofonla tanımayı ölçmez.
+
+`node audio-lab/turkish.mjs` çalışır durumdaki uygulamayla ve grubun sitesinden alınan kesitlerle sadece yerel tanımayı sınar. `--send-free` parametresi ayrıca harici servise gönderim yapar, en fazla 10 ücretsiz hakkı kullanır ve sonuç dosyasını yeniden yazar. Standart testlerde harici tanıma çağrısı yapılmaz.
 
 ### Örnekler ve izinler
 

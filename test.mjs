@@ -5,6 +5,8 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import pg from 'pg'
+import express from 'express'
+import { registerAudD } from './audd.ts'
 import { randomUUID } from 'node:crypto'
 process.loadEnvFile('.env.local')
 test('SesAtlası API ve yetki kontrolü', { timeout: 20000 }, async (t) => {
@@ -46,6 +48,78 @@ test('SesAtlası API ve yetki kontrolü', { timeout: 20000 }, async (t) => {
     return r.json()
   }
   const catalog = () => request('catalog')
+  await t.test('AudD izin, 6 saniye sınırı, kota ve eş zamanlı gönderimler', async () => {
+    const endpoint = 'http://127.0.0.1:53197/api/audd'
+    const headers = { 'content-type': 'application/octet-stream' }
+    const body = Buffer.alloc(96000, 1)
+    assert.equal((await fetch(endpoint, { method: 'POST', headers, body })).status, 403)
+    headers['X-AudD-Consent'] = 'send-once'
+    assert.equal(
+      (
+        await fetch(endpoint, {
+          method: 'POST',
+          headers: { ...headers, origin: 'https://example.org' },
+          body,
+        })
+      ).status,
+      403,
+    )
+    assert.equal(
+      (await fetch(endpoint, { method: 'POST', headers, body: Buffer.alloc(96002) })).status,
+      400,
+    )
+    assert.equal(
+      (await fetch(endpoint, { method: 'POST', headers, body: Buffer.alloc(47998) })).status,
+      400,
+    )
+    assert.equal((await request('audd')).remaining, 10)
+    const mock = express()
+    const pool = new pg.Pool({ connectionString: url.href })
+    let calls = 0
+    registerAudD(
+      mock,
+      async (sql, args) => (await pool.query(sql, args)).rows,
+      async (u, options) => {
+        calls++
+        assert.equal(u, 'https://api.audd.io/')
+        assert.equal(options.redirect, 'error')
+        assert.equal(options.body.get('api_token'), 'test')
+        const file = options.body.get('file')
+        const wav = Buffer.from(await file.arrayBuffer())
+        assert.equal(wav.length, 96044)
+        assert.equal(wav.readUInt32LE(24), 8000)
+        assert.deepEqual(wav.subarray(44), body)
+        return Response.json({
+          status: 'success',
+          result: { title: 'Gülpembe', artist: 'Barış Manço', album: 'Test' },
+        })
+      },
+    )
+    const server = mock.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    try {
+      const answers = await Promise.all(
+        Array.from({ length: 12 }, () =>
+          fetch('http://127.0.0.1:' + server.address().port + '/api/audd', {
+            method: 'POST',
+            headers,
+            body,
+          }),
+        ),
+      )
+      assert.equal(answers.filter((x) => x.status === 429).length, 2)
+      assert.equal(answers.filter((x) => x.ok).length, 10)
+      assert.equal(calls, 10)
+      const status = await request('audd')
+      assert.equal(status.remaining, 0)
+      assert.ok(Date.parse(status.available) > Date.now())
+      await pool.query("update audd_slots set used_at=now()-interval '25 hours' where slot=1")
+      assert.equal((await request('audd')).remaining, 1)
+    } finally {
+      server.close()
+      await pool.end()
+    }
+  })
   const update = (action, value, status = 200, id = 1) =>
     request('update', { action, id, value, version: 1 }, status)
   assert.equal((await catalog()).stories[0].claims.length, 2)

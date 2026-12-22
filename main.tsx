@@ -107,10 +107,12 @@ function Cover({ work }: { work: Work }) {
 }
 function Online({
   term,
+  artist,
   select,
   works,
 }: {
   term: string
+  artist?: string
   select: (id: number) => Promise<void>
   works: Work[]
 }) {
@@ -124,7 +126,7 @@ function Online({
     note('')
     mode(kind)
     try {
-      const data = await api('music', { term, kind, mbid })
+      const data = await api('music', { term, kind, mbid, artist })
       if (mbid) await select(data.id)
       else {
         setRows(data)
@@ -140,11 +142,11 @@ function Online({
   return (
     <section className="online">
       <div className="tags">
-        <b>MusicBrainz’de ara</b>
-        {['Şarkı', 'Albüm'].map((k) => (
+        {!artist && <b>MusicBrainz’de ara</b>}
+        {(artist ? ['Şarkı'] : ['Şarkı', 'Albüm']).map((k) => (
           <button key={k} disabled={loading} onClick={() => lookup(k)}>
             <Search size={15} />
-            {k}
+            {artist ? 'MusicBrainz’de ara' : k}
           </button>
         ))}
       </div>
@@ -153,7 +155,9 @@ function Online({
           ? 'MusicBrainz bekleniyor…'
           : info ||
             (!rows.length
-              ? 'Yalnızca yukarıdaki seçeneklerden birine bastığında arama metnin MusicBrainz’e gönderilir.'
+              ? artist
+                ? 'Aradığında yalnızca eser adı ve sanatçı MusicBrainz’e gönderilir.'
+                : 'Yalnızca yukarıdaki seçeneklerden birine bastığında arama metnin MusicBrainz’e gönderilir.'
               : 'Eseri kataloğa ekleyip incelemek için bir sonuç seç.')}
       </small>
       {!loading &&
@@ -530,7 +534,23 @@ function App() {
             ))}
           </section>
         ) : !search && page === 7 ? (
-          <Listen works={works} show={show} />
+          <Listen
+            works={works}
+            show={show}
+            cover={(w) => <Cover work={w} />}
+            lookup={(song) => (
+              <Online
+                key={song.artist + song.title}
+                term={song.title}
+                artist={song.artist}
+                works={works}
+                select={async (id) => {
+                  await refresh()
+                  show(id)
+                }}
+              />
+            )}
+          />
         ) : !search && page === 6 && user ? (
           <Profile data={data} save={save} account={account} />
         ) : !search && page === 5 && user?.role === 'admin' ? (

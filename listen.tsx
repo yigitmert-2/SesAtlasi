@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { recordSample, captureError } from './capture'
+import { recordSample, captureError, monitorInput, type Meter } from './capture'
 import {
   Mic,
   Music2,
@@ -10,7 +10,7 @@ import {
   Square,
   Search,
 } from 'lucide-react'
-import { decode } from './decode'
+import { decode, pcm16 } from './decode'
 import { match, type Print } from './fingerprint'
 import type { Work } from './main'
 export function Reference({
@@ -84,13 +84,80 @@ export function Credit({ work }: { work: Work }) {
 }
 
 type Method = 'mic' | 'file' | 'demo'
-export function Listen({ works, show }: { works: Work[]; show: (id: number) => void }) {
+type Song = Pick<Work, 'title' | 'artist' | 'album'>
+const key = (v: string) =>
+  v
+    .toLowerCase()
+    .normalize('NFD')
+    .replaceAll('ı', 'i')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+export function Listen({
+  works,
+  show,
+  lookup,
+  cover,
+}: {
+  works: Work[]
+  show: (id: number) => void
+  lookup: (song: Song) => React.ReactNode
+  cover: (w: Work) => React.ReactNode
+}) {
+  const [pending, offer] = useState<Float32Array>()
+  const [remote, identified] = useState<Song>()
+  const [remaining, quota] = useState<number>()
+  const [available, nextSlot] = useState<string>()
+  useEffect(() => {
+    if (!pending) return
+    const timeout = setTimeout(() => {
+      offer(undefined)
+      set('Ses kesiti silindi. Tekrar deneyebilirsin.')
+    }, 60000)
+    return () => clearTimeout(timeout)
+  }, [pending])
   const task = useRef<AbortController | null>(null)
   const input = useRef<HTMLInputElement>(null)
-  const [stage, setStage] = useState<'idle' | 'permission' | 'listening' | 'matching'>('idle')
+  const [stage, setStage] = useState<'idle' | 'permission' | 'listening' | 'matching' | 'sending'>(
+    'idle',
+  )
+  useEffect(() => {
+    if (stage !== 'idle') return
+    const controller = new AbortController()
+    let timer: ReturnType<typeof setTimeout>
+    const refresh = async () => {
+      try {
+        const r = await fetch('/api/audd', { signal: controller.signal })
+        if (!r.ok) throw Error()
+        const data = await r.json()
+        if (controller.signal.aborted) return
+        quota(data.remaining)
+        if (data.remaining === 0 && data.available) {
+          const date = new Date(data.available)
+          nextSlot(
+            date.toLocaleString('tr-TR', {
+              day: 'numeric',
+              month: 'short',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            }),
+          )
+          timer = setTimeout(refresh, Math.max(30000, date.getTime() - Date.now() + 1000))
+          offer(undefined)
+        }
+      } catch {
+        if (!controller.signal.aborted) quota(undefined)
+      }
+    }
+    void refresh()
+    return () => {
+      controller.abort()
+      clearTimeout(timer)
+    }
+  }, [stage])
   const [message, set] = useState(''),
     [result, found] = useState<Work>()
   const [term, filter] = useState('')
+  const [meter, setMeter] = useState<Meter>()
   const references = works.filter((w) => w.reference)
   const busy = stage !== 'idle'
   const visible = references.filter((w) =>
@@ -102,7 +169,45 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
     },
     [],
   )
+  async function sendOnce() {
+    if (!pending || !remaining || busy) return
+    const ctrl = new AbortController()
+    task.current = ctrl
+    setStage('sending')
+    offer(undefined)
+    try {
+      const response = await fetch('/api/audd', {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/octet-stream', 'X-AudD-Consent': 'send-once' },
+        body: pcm16(pending),
+      })
+      const data = await response.json()
+      ctrl.signal.throwIfAborted()
+      if (!response.ok) throw Error(typeof data === 'string' ? data : 'AudD yanıt vermedi.')
+      const song: Song | null = data.result
+      if (!song) {
+        set('AudD eşleşme bulamadı. Farklı bir bölüm dene.')
+        return
+      }
+      const hit = works.find(
+        (w) =>
+          w.kind === 'Şarkı' && key(w.artist) === key(song.artist) && key(w.title) === key(song.title),
+      )
+      if (hit) found(hit)
+      else identified(song)
+      set('AudD ile bulundu')
+    } catch (err) {
+      if (!ctrl.signal.aborted)
+        set(
+          err instanceof TypeError ? 'Bağlantı kurulamadı. Yerel tanıma açık.' : (err as Error).message,
+        )
+    } finally {
+      if (!ctrl.signal.aborted) setStage('idle')
+    }
+  }
   function cancel() {
+    offer(undefined)
     task.current?.abort()
     setStage('idle')
     set('İşlem iptal edildi.')
@@ -114,6 +219,9 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
     const { signal } = ctrl
     set('')
     found(undefined)
+    identified(undefined)
+    offer(undefined)
+    let sample: Float32Array | undefined
     try {
       let rows: number[][]
       if (method === 'demo') {
@@ -125,10 +233,17 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
       } else {
         if (file && file.size > 18000000) throw Error('En fazla 18 MB büyüklüğünde bir dosya seç.')
         if (method === 'mic') setStage('permission')
-        const blob = file ?? (await recordSample(signal, () => setStage('listening')))
+        const blob =
+          file ??
+          (await recordSample(signal, (stream) => {
+            setStage('listening')
+            return monitorInput(stream, setMeter)
+          }))
         signal.throwIfAborted()
         setStage('matching')
-        rows = await decode(blob, true)
+        rows = await decode(blob, true, (x) => {
+          sample = x
+        })
       }
       signal.throwIfAborted()
       const response = await fetch('/api/references', { signal })
@@ -138,9 +253,10 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
       const id = match(rows, library)
       const hit = references.find((w) => w.id === id)
       found(hit)
+      if (!hit && sample && remaining !== 0) offer(sample)
       set(
         (method === 'demo' ? 'Hazır test örneği · ' : method === 'file' ? 'Dosya · ' : 'Mikrofon · ') +
-          (hit ? 'Eşleşen eser' : 'Eser bulunamadı. Kayıtlı bölümden yeniden dene.'),
+          (hit ? 'Eşleşen eser' : 'Yerel katalogda eşleşme yok.'),
       )
     } catch (err) {
       if (!signal.aborted) set(captureError(err))
@@ -150,7 +266,8 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
   }
   const status = {
     permission: 'Mikrofon izni bekleniyor…',
-    listening: 'Dinleniyor… Müziği 6 saniye boyunca çal.',
+    listening: meter?.quiet ? 'Ses çok düşük. Mikrofonu müziğe yaklaştır.' : 'Müziği çalmaya devam et.',
+    sending: 'AudD’de aranıyor…',
     matching: 'Ses parmak izi karşılaştırılıyor…',
     idle: message,
   }
@@ -158,34 +275,89 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
     <section className="recognition">
       <div className="heading">
         <h2>Şarkıyı tanı</h2>
-        <small>{references.length} kayıt</small>
       </div>
       <article className="listen">
-        <div className={'orb ' + stage}>
-          {stage === 'listening' ? <AudioLines size={40} /> : <Mic size={38} />}
-        </div>
-        <h3>{stage === 'listening' ? 'Dinliyorum…' : '6 saniye dinle'}</h3>
-        <p>
-          Tanıma kataloğundaki bir kaydın başlangıcını çal. Sesin tarayıcıda işlenir ve sunucuya
-          gönderilmez.
-        </p>
-        {!references.length ? (
-          <p>Henüz izinli referans eklenmedi. Şimdilik metinle ara.</p>
-        ) : busy ? (
+        <button
+          type="button"
+          className={'orb ' + stage}
+          aria-label="Mikrofonla tanı"
+          disabled={busy || !!pending}
+          onClick={() => start('mic')}
+        >
+          {stage === 'listening' ? <AudioLines size={48} /> : <Mic size={48} />}
+        </button>
+        <h3>
+          {stage === 'listening'
+            ? meter?.seconds
+              ? meter.seconds + ' saniye kaldı'
+              : 'Kayıt tamamlanıyor…'
+            : pending
+              ? 'AudD ile aransın mı?'
+              : busy
+                ? 'Şarkıyı tanı'
+                : 'Tanımak için dokun'}
+        </h3>
+        {!busy && !pending && <p>6 saniye dinler. Sesin, sen onaylamadıkça cihazında kalır.</p>}
+        {busy ? (
           <>
+            {stage === 'listening' && meter && meter.level !== null && (
+              <div className="mic-level">
+                <small>Mikrofon seviyesi</small>
+                <div
+                  role="meter"
+                  aria-label="Mikrofon seviyesi"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={meter.level}
+                >
+                  <div style={{ width: meter.level + '%' }} />
+                </div>
+              </div>
+            )}
             <div className="timeline">{stage === 'listening' && <div />}</div>
-            <button className="pill" onClick={cancel}>
-              <Square size={14} />
-              İptal et
-            </button>
+            {stage !== 'sending' && (
+              <button className="pill" onClick={cancel}>
+                <Square size={14} />
+                İptal et
+              </button>
+            )}
           </>
+        ) : pending ? (
+          <div className="confirm-audio">
+            {remaining ? (
+              <>
+                <p>
+                  Yalnızca bu arama için {Math.ceil(pending.length / 8000)} saniyelik ses, yerel sunucu
+                  üzerinden AudD’ye gönderilir. Ortamdaki konuşmalar da duyulabilir.
+                </p>
+                <small>Ücretsiz deneme · Bu kurulumda {remaining}/10 hak kaldı</small>
+                <div className="sound-actions">
+                  <button className="pill" onClick={sendOnce}>
+                    Bir kez gönder
+                  </button>
+                  <button
+                    className="pill secondary"
+                    onClick={() => {
+                      offer(undefined)
+                      set('Ses gönderilmedi.')
+                    }}
+                  >
+                    Gönderme
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p>AudD deneme hakkı doğrulanamadı. Ses gönderilmedi.</p>
+                <button className="pill secondary" onClick={cancel}>
+                  Geri dön
+                </button>
+              </>
+            )}
+          </div>
         ) : (
           <>
             <div className="sound-actions">
-              <button className="pill" onClick={() => start('mic')}>
-                <Mic size={18} />
-                Mikrofonla tanı
-              </button>
               <button className="pill secondary" onClick={() => input.current?.click()}>
                 <FileAudio size={18} />
                 Dosyadan tanı
@@ -203,20 +375,14 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
                 }}
               />
             </div>
-            <small>Dosyanın ilk 6 saniyesi kullanılır · 3–90 sn · En fazla 18 MB</small>
-            {references.some((w) => w.audio_source) && (
-              <button className="demo" onClick={() => start('demo')}>
-                <AudioLines size={18} />
-                Hazır parmak iziyle dene
-              </button>
-            )}
+            <small>3–90 sn · En fazla 18 MB · İlk 6 saniye kullanılır</small>
           </>
         )}
         <div className="match-result" role="status" aria-live="polite">
           <span>{status[stage]}</span>
           {result && (
             <button onClick={() => show(result.id)}>
-              <Music2 />
+              <div className="mini">{cover(result)}</div>
               <span>
                 <strong>{result.title}</strong>
                 <small>{result.artist}</small>
@@ -224,13 +390,40 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
               <ArrowRight />
             </button>
           )}
+          {remote && (
+            <div className="song-answer">
+              <Music2 />
+              <div>
+                <strong>{remote.title}</strong>
+                <small>
+                  {remote.artist}
+                  {remote.album ? ' · ' + remote.album : ''}
+                </small>
+              </div>
+            </div>
+          )}
         </div>
       </article>
+      {remote && lookup(remote)}
+      <div className="quota-note">
+        {remaining === 0
+          ? 'AudD deneme hakkı doldu · Yerel tanıma açık' +
+            (available ? ' · Sonraki hak ' + available : '')
+          : remaining
+            ? 'AudD · ' + remaining + '/10 ücretsiz deneme kaldı'
+            : 'Yerel tanıma açık'}
+      </div>
       {references.length > 0 && (
-        <>
-          <div className="heading">
-            <h2>Tanıma kataloğu</h2>
-          </div>
+        <details className="test-catalog">
+          <summary>
+            Test kataloğu <span>{references.length} kayıt</span>
+          </summary>
+          {references.some((w) => w.audio_source) && (
+            <button className="demo" disabled={busy || !!pending} onClick={() => start('demo')}>
+              <AudioLines size={18} />
+              Hazır parmak iziyle dene
+            </button>
+          )}
           <p>
             Kevin MacLeod kayıtlarının ilk 16 saniyesi tanınır. Hazır denemede gürültü ve yankı eklenmiş
             6 saniyelik bir kesitin parmak izi kullanılır.
@@ -279,7 +472,7 @@ export function Listen({ works, show }: { works: Work[]; show: (id: number) => v
               )}
             </div>
           ))}
-        </>
+        </details>
       )}
     </section>
   )
