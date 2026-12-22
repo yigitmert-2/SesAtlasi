@@ -3,6 +3,8 @@ import type { Query } from './catalog.ts'
 
 const quota = 'Ücretsiz AudD deneme sınırına ulaşıldı. Yerel tanıma açık.'
 const unavailable = 'AudD denemesi şu anda kullanılamıyor. Yerel tanıma açık.'
+const length = '3–6 saniyelik ses gerekli.'
+const raw = express.raw({ type: 'application/octet-stream', limit: 96000, inflate: false })
 
 // No account, configuration override, retry or alternate endpoint.
 export async function identify(pcm: Buffer, send = fetch) {
@@ -53,13 +55,17 @@ export function registerAudD(app: express.Express, query: Query, send = fetch) {
   })
   app.post(
     '/api/audd',
-    express.raw({ type: 'application/octet-stream', limit: 96000, inflate: false }),
+    // An oversized body fails inside the parser; answer with the same length message.
+    (req, res, next) =>
+      raw(req, res, (err?: { type?: string }) =>
+        err?.type === 'entity.too.large' ? res.status(400).json(length) : next(err),
+      ),
     async (req, res) => {
       if (req.get('X-AudD-Consent') !== 'send-once')
         return res.status(403).json('Gönderim onayı gerekli.')
       const pcm = req.body
       if (!Buffer.isBuffer(pcm) || pcm.length < 48000 || pcm.length > 96000 || pcm.length % 2)
-        return res.status(400).json('3–6 saniyelik ses gerekli.')
+        return res.status(400).json(length)
       // Lock a slot before transmission. Even failures count, including across restarts.
       const slots = await query(`update audd_slots set used_at=now() where slot=(
        select slot from audd_slots where used_at <= now() - interval '24 hours'

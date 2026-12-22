@@ -64,10 +64,9 @@ test('SesAtlası API ve yetki kontrolü', { timeout: 20000 }, async (t) => {
       ).status,
       403,
     )
-    assert.equal(
-      (await fetch(endpoint, { method: 'POST', headers, body: Buffer.alloc(96002) })).status,
-      400,
-    )
+    const long = await fetch(endpoint, { method: 'POST', headers, body: Buffer.alloc(96002) })
+    assert.equal(long.status, 400)
+    assert.equal(await long.json(), '3–6 saniyelik ses gerekli.')
     assert.equal(
       (await fetch(endpoint, { method: 'POST', headers, body: Buffer.alloc(47998) })).status,
       400,
