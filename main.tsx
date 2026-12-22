@@ -36,6 +36,9 @@ export type Work = {
   id: number
   title: string
   artist: string
+  composer?: string | null
+  lyricist?: string | null
+  credits_checked?: string | null
   kind: string
   genre: string
   rating: number
@@ -205,6 +208,38 @@ function App() {
     if (selected) details.current?.focus({ preventScroll: true })
   }, [selected])
   const w = works.find((x) => x.id === selected)
+  const [creditFail, failCredits] = useState(0)
+  const [creditRetry, retryCredits] = useState(0)
+  const lookup = w?.kind === 'Şarkı' && w.mbid && !w.credits_checked ? w.id : 0
+  useEffect(() => {
+    if (!lookup) return
+    let live = true
+    let timer: ReturnType<typeof setTimeout>
+    failCredits(0)
+    // MusicBrainz often answers "busy" for a short while. Retry after 4, 12 and 36 seconds
+    // while the page stays open; leaving the page cancels the pending retry.
+    const attempt = (n: number) =>
+      api('credits/' + lookup)
+        .then((found) => {
+          if (live)
+            set((d) => ({
+              ...d,
+              works: d.works.map((x) =>
+                x.id === lookup ? { ...x, ...found, credits_checked: new Date().toISOString() } : x,
+              ),
+            }))
+        })
+        .catch(() => {
+          if (!live) return
+          if (n < 3) timer = setTimeout(() => attempt(n + 1), 4000 * 3 ** n)
+          else failCredits(lookup)
+        })
+    attempt(0)
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
+  }, [lookup, creditRetry])
   const published = stories.filter((s) => s.status === 'published')
   const visible =
     user?.role === 'admin'
@@ -285,7 +320,9 @@ function App() {
     .slice(0, 6)
   const items = search
     ? works.filter(
-        (x) => normalize(search) && normalize(x.title + ' ' + x.artist).includes(normalize(search)),
+        (x) =>
+          normalize(search) &&
+          normalize([x.title, x.artist, x.composer, x.lyricist].join(' ')).includes(normalize(search)),
       )
     : page === 3
       ? works.filter((x) => x.saved)
@@ -422,6 +459,25 @@ function App() {
                 </small>
                 <h1>{w.title}</h1>
                 <h3>{w.artist}</h3>
+                {w.kind === 'Şarkı' && (
+                  <p className="writers">
+                    {w.composer || w.lyricist ? (
+                      <>
+                        {w.composer && <span>Müzik: {w.composer}</span>}
+                        {w.lyricist && <span>Söz: {w.lyricist}</span>}
+                      </>
+                    ) : creditFail === w.id ? (
+                      <small>
+                        Söz ve müzik bilgisi şu an alınamadı.{' '}
+                        <button onClick={() => retryCredits((n) => n + 1)}>Tekrar dene</button>
+                      </small>
+                    ) : (
+                      <small role="status">
+                        {lookup ? 'Söz ve müzik bilgisi aranıyor…' : 'Söz ve müzik bilgisi yok.'}
+                      </small>
+                    )}
+                  </p>
+                )}
                 {w.audio_source && <Credit work={w} />}
                 {w.release_id && (
                   <small>
@@ -449,6 +505,39 @@ function App() {
               </div>
             </div>
             {user?.role === 'editor' && w.kind === 'Şarkı' && <Reference work={w} save={save} />}
+            {user?.role === 'editor' && w.kind === 'Şarkı' && (
+              <details className="nested">
+                <summary>Söz ve müzik bilgisini düzenle</summary>
+                <form
+                  key={(w.composer ?? '') + '|' + (w.lyricist ?? '')}
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const f = new FormData(e.currentTarget)
+                    save('credits', w.id, null, {
+                      composer: f.get('composer'),
+                      lyricist: f.get('lyricist'),
+                    })
+                  }}
+                >
+                  <input
+                    name="composer"
+                    aria-label="Besteci"
+                    placeholder="Besteci"
+                    maxLength={200}
+                    defaultValue={w.composer ?? ''}
+                  />
+                  <input
+                    name="lyricist"
+                    aria-label="Söz yazarı"
+                    placeholder="Söz yazarı"
+                    maxLength={200}
+                    defaultValue={w.lyricist ?? ''}
+                  />
+                  <small>Boş bırakılan alan silinir. Kaydedilen bilgi MusicBrainz ile değiştirilmez.</small>
+                  <button className="pill">Kaydet</button>
+                </form>
+              </details>
+            )}
             {user && <Lists data={data} save={save} work={w} show={show} />}
             {w.release_id && (
               <details>

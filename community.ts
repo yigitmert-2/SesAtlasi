@@ -55,6 +55,18 @@ export async function change(q: Query, u: Member, input: any) {
         "insert into fingerprints(work,frames) select id,$2 from works where id=$1 and kind='Şarkı' on conflict(work) do update set frames=excluded.frames",
         [id, JSON.stringify(value)],
       )
+    case 'credits': {
+      // An empty field clears the value. Saving also stops the MusicBrainz lookup from overwriting it.
+      const clean = (s: unknown) =>
+        typeof s === 'string' && s.length <= 200 ? s.trim() || null : undefined
+      const composer = clean(input.composer),
+        lyricist = clean(input.lyricist)
+      if (u.role !== 'editor' || composer === undefined || lyricist === undefined) return false
+      return updated(
+        "update works set composer=$2,lyricist=$3,credits_checked=now() where id=$1 and kind='Şarkı'",
+        [id, composer, lyricist],
+      )
+    }
     case 'profile':
       return (
         typeof title === 'string' &&

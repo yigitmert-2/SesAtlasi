@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rate, fingerprint, queryPrint, match } from './fingerprint.ts'
-import { makeQueue } from './brainz.ts'
+import { makeQueue, writers } from './brainz.ts'
 import { results } from './catalog.ts'
 import { identify } from './audd.ts'
 test('AudD eşleşme yok, kota ve servis hatalarını ayırt eder, tekrar denemez', async () => {
@@ -54,6 +54,31 @@ test('MusicBrainz kuyruğu tekrarları birleştirir ve saniyede bir isteği aşm
   await Promise.all([request('a'), request('a'), request('b')])
   assert.equal(times.length, 2)
   assert.ok(times[1] - times[0] >= 1000)
+})
+test('MusicBrainz besteci ve söz yazarı eserden okunur', () => {
+  const person = (type, name) => ({ type, 'target-type': 'artist', artist: { name } })
+  const recording = {
+    relations: [
+      person('arranger', 'Düzenleyen'),
+      {
+        type: 'performance',
+        work: {
+          relations: [
+            person('composer', 'Onno Tunç'),
+            person('lyricist', 'Aysel Gürel'),
+            person('lyricist', 'Aysel Gürel'),
+            person('writer', 'Ortak Yazar'),
+            person('arranger', 'Başka Biri'),
+          ],
+        },
+      },
+    ],
+  }
+  assert.deepEqual(writers(recording), {
+    composer: 'Onno Tunç, Ortak Yazar',
+    lyricist: 'Aysel Gürel, Ortak Yazar',
+  })
+  assert.deepEqual(writers({}), { composer: null, lyricist: null })
 })
 test('MusicBrainz sanatçı ve albüm ayrımı', () => {
   const id = '12345678-1234-1234-1234-123456789abc'
