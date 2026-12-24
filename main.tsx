@@ -374,9 +374,8 @@ function App() {
   return (
     <>
       <aside>
-        <button className="brand" onClick={() => move(0)}>
-          <AudioLines size={35} strokeWidth={3} />
-          SesAtlası
+        <button className="brand" onClick={() => move(0)} aria-label="SesAtlası ana sayfası">
+          <img src="/sesatlasi-logo.png" alt="SesAtlası" />
         </button>
         <nav>
           {visible.map(([name, Icon], i) => (

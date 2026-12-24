@@ -67,12 +67,16 @@ aside {
   border-right: 1px solid #ffffff0b;
 }
 .brand {
-  font-size: 24px;
-  letter-spacing: -1.2px;
-  margin: 0 10px 42px;
-  gap: 8px;
+  align-self: center;
+  margin: 0 0 28px;
+  border-radius: 16px;
 }
-.brand svg,
+.brand img {
+  display: block;
+  width: 106px;
+  height: 100px;
+  object-fit: contain;
+}
 .hero b {
   color: var(--accent);
 }
@@ -366,9 +370,6 @@ textarea {
   .genres {
     grid-template-columns: repeat(3, 1fr);
   }
-  .brand {
-    font-size: 21px;
-  }
 }
 @media (max-width: 800px) {
   :root {
@@ -383,6 +384,10 @@ textarea {
   }
   .brand {
     margin: 0;
+  }
+  .brand img {
+    width: 56px;
+    height: 52px;
   }
   .logout {
     position: absolute;
