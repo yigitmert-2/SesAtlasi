@@ -53,16 +53,25 @@ export async function pilot(query: Query) {
   }
   if (add.length) await insert(query, add)
   const drafts = JSON.parse(readFileSync('stories.json', 'utf8'))
-  // Import once. Every new note must pass through the editor queue.
+  // Import the sourced story suggestions once. Every seeded note goes through
+  // the editor queue. Older seeds that no editor has touched are replaced;
+  // anything an editor edited, decided on or published is kept.
   await query(
     `with marker as (
-   insert into app_seeds values ('pilot-notes') on conflict do nothing returning name
+   insert into app_seeds values ('pilot-notes-3') on conflict do nothing returning name
+ ), stale as (
+   delete from stories s using marker where s.author is null and s.status='pending'
+   and s.editor is null and not exists(select from decisions d where d.story=s.id) returning s.id
  ), notes as (
-   select w.id as work,n.title,n.claims from marker cross join
-   jsonb_to_recordset($1::jsonb) as n(work text,title text,release uuid,claims jsonb)
-   join works w on w.release_id=n.release and w.title=n.work and w.kind='Şarkı'
+   select distinct on (w.id) w.id as work,n.title,n.claims from marker cross join
+   jsonb_to_recordset($1::jsonb) as n(work text,artist text,title text,claims jsonb)
+   join works w on w.title=n.work and w.artist=n.artist and w.kind='Şarkı'
+   order by w.id
  ), added as (
-   insert into stories(work,title,status) select work,title,'pending' from notes returning id,title,work
+   insert into stories(work,title,status) select work,title,'pending' from notes n
+   where not exists(select from stories s where s.work=n.work and s.author is null and s.title=n.title
+     and s.id not in (select id from stale))
+   returning id,title,work
  )
  insert into claims(story,body,source)
  select a.id,c.body,c.source from added a join notes n using(work,title)

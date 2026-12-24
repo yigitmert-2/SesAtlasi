@@ -44,6 +44,16 @@ select id,b,'https://www.aa.com.tr/tr/kultur/anadolu-rock-muziginin-onde-gelen-i
 from stories cross join (values ('Barış Manço, Dağlar Dağlar’ı 1970 yılında besteledi.'),('Eserin yer aldığı plak, Manço’ya Platin Plak Ödülü kazandırdı.')) as facts(b)
 where author is null and title='Dağlar Dağlar' and not exists(select from app_seeds where name='intro') on conflict do nothing;
 insert into app_seeds values('intro') on conflict do nothing;
+-- Replace the short intro notes once, unless an editor changed them.
+with marker as (insert into app_seeds values('intro-2') on conflict do nothing returning name),
+target as (select s.id from marker cross join stories s where s.author is null and s.title='Dağlar Dağlar'
+ and not exists(select from claims c where c.story=s.id and c.body not in ('Barış Manço, Dağlar Dağlar’ı 1970 yılında besteledi.','Eserin yer aldığı plak, Manço’ya Platin Plak Ödülü kazandırdı.','Dağlar Dağlar, Barış Manço’nun 1970’te bestelediği bir şarkı. Anadolu Ajansı’nın Anadolu rock müziğinin önde gelen ismi olarak andığı Manço, bu şarkıyla geniş bir dinleyici kitlesine ulaştı.','Dağlar Dağlar plağı kısa sürede 700 bin sattı. Bu satış başarısı, Manço’ya Platin Plak Ödülü’nü kazandırdı.'))),
+cleared as (delete from claims c using target t where c.story=t.id returning c.id)
+insert into claims(story,body,source) select t.id,v.b,v.s from target t cross join (values
+ ('Dağlar Dağlar, Barış Manço’nun 1970’te bestelediği bir şarkı. Anadolu Ajansı’nın Anadolu rock müziğinin önde gelen ismi olarak andığı Manço’nun bu plağı kısa sürede 700 bin sattı ve sanatçıya Platin Plak Ödülü’nü kazandırdı.','https://www.aa.com.tr/tr/kultur/anadolu-rock-muziginin-onde-gelen-ismi-baris-manco/3816228'),
+ ('Şarkının başarısı Türkiye ile sınırlı kalmadı; Dağlar Dağlar Belçika’da da sevildi ve toplamda 700 binden fazla sattı. İngilizce Vikipedi, Manço’nun belki de en popüler şarkısı olarak Gülpembe’yi anıyor ve ona gerçek bir rakip olarak yalnızca Dağlar Dağlar’ı gösteriyor.','https://en.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o'),
+ ('Habertürk’ün deyişiyle “Dağlar Dağlar’ın ortalığı yakıp yıktığı günler”, Manço’nun özel hayatında da hareketli bir döneme denk geliyordu. Manço 1970’te Belçikalı Marie Claude ile evlendi; ancak bu evlilik yalnızca kırk gün sürdü.','https://www.haberturk.com/baris-manco-turkiye-de-baris-adi-ilk-ona-verildi-2338810'),
+ ('Şarkı Manço’nun derlemelerinde de hep yer aldı. SesAtlası’ndaki kayıt, 1999 tarihli Barış Manço 20. Sanat Yılı Disco Manço derlemesinden.','https://musicbrainz.org/release/1164ff03-5fb0-4b53-b708-3b0e3466edf1')) as v(b,s);
 alter table works add column if not exists release_id uuid,add column if not exists album text,add column if not exists year text;
 create table if not exists music_cache(key text primary key, items jsonb not null, expires timestamptz not null default now()+interval '24 hours');
 create table if not exists art_cache(release_id uuid primary key, image bytea, expires timestamptz not null default now()+interval '24 hours');

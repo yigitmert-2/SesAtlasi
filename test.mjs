@@ -121,7 +121,7 @@ test('SesAtlası API ve yetki kontrolü', { timeout: 20000 }, async (t) => {
   })
   const update = (action, value, status = 200, id = 1) =>
     request('update', { action, id, value, version: 1 }, status)
-  assert.equal((await catalog()).stories[0].claims.length, 2)
+  assert.equal((await catalog()).stories[0].claims.length, 4)
   const prints = await request('references')
   const tracks = (await catalog()).works.filter((w) => w.reference && w.audio_source)
   const fixtures = JSON.parse(await readFile('audio-lab/library.json', 'utf8'))
@@ -252,7 +252,7 @@ test('SesAtlası API ve yetki kontrolü', { timeout: 20000 }, async (t) => {
   assert.equal((await request('references')).length, 60)
   assert.equal((await catalog()).works.filter((w) => w.reference && w.audio_source).length, 60)
   assert.ok((await catalog()).people[0].following)
-  assert.equal((await catalog()).stories.length, 21)
+  assert.equal((await catalog()).stories.length, 13)
   await update('publish', 'Onay', 200, suggestion)
   await request('update', {
     action: 'editStory',

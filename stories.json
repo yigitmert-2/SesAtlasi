@@ -1,286 +1,254 @@
 [
   {
-    "work": "Sude",
-    "title": "Bir koro ile açılan kaset",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
+    "work": "Gülpembe",
+    "artist": "Barış Manço",
+    "title": "Bir babaanneye yazılan ağıt",
     "claims": [
       {
-        "body": "Deli Kızın Türküsü’nün A yüzü Sude ile açılıyor. Düzenlemede Uzay Heparı, koro bölümünde İstanbul Oda Korosu var.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
+        "body": "Şarkının adı bir sevgiliyi düşündürse de, Gülpembe’nin adını verdiği kadın, Barış Manço’nun babaannesi Nimet Manço’dur. Nimet Hanım 1957 yılının Ramazan Bayramı’nda hayatını kaybetti; Manço bu şarkıyı ona ithafen yazdı. Yıllar sonra Manço’nun oğlu Doğukan Manço da şarkının babaannesi için yazıldığını açıkça doğruladı.",
+        "source": "https://www.gazetebirlik.com/kultur-sanat/gulpembe-sarkisi-baris-manconun-babaannesi-icin-mi-yazildi/937540"
       },
       {
-        "body": "Şarkıda Mazhar Alanson’un sözlerine Özkan Uğur’un bestesi eşlik ediyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
+        "body": "Manço da bu sırrı saklamadı. Eski bir röportajında şarkının kim için yazıldığı sorulunca kısa ve sade bir cevap verdi: “Haa Gülpembe benim babannem.”",
+        "source": "https://www.yeniasir.com.tr/cumartesi/2025/02/15/modern-zamanlarin-ozani-baris-manco"
+      },
+      {
+        "body": "Şarkının müziğini Manço’nun grubu Kurtalan Ekspres’in bas gitaristi Ahmet Güvenç besteledi. Gülpembe, Manço ile Kurtalan Ekspres’in 1981 tarihli Sözüm Meclisten Dışarı albümünde Dönence, Alla Beni Pulla Beni ve Arkadaşım Eşşek gibi şarkılarla birlikte yer aldı. Zamanla Manço’nun belki de en sevilen şarkısı oldu; bu konuda ona rakip olabilecek tek şarkı Dağlar Dağlar sayılıyor.",
+        "source": "https://en.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o"
+      },
+      {
+        "body": "Türkçe Vikipedi de şarkının sözlerini Barış Manço’ya, müziğini Ahmet Güvenç’e veriyor ve Gülpembe ile Dönence’yi albümün en büyük hitleri olarak anıyor. Şarkıyı yıllar sonra Nilüfer de yeniden yorumladı.",
+        "source": "https://tr.wikipedia.org/wiki/S%C3%B6z%C3%BCm_Meclisten_D%C4%B1%C5%9Far%C4%B1"
+      },
+      {
+        "body": "Stüdyo kaydı, 9 Nisan 1981’de yayımlanan Sözüm Meclisten Dışarı’nın altıncı şarkısı ve dört dakika kırk sekiz saniye sürüyor.",
+        "source": "https://musicbrainz.org/release/da625a37-0cbb-4d66-bb86-e6c8caaa38c8"
+      },
+      {
+        "body": "Şarkı yıllar sonra sahnede de kayda geçti. 1996’da yayımlanan Live In Japan albümünde sekizinci sırada yer alan canlı kayıt beş dakika otuz altı saniye sürüyor.",
+        "source": "https://musicbrainz.org/release/c03bb1b6-c4f1-4cca-bc03-d7164e212bb0"
       }
     ]
   },
   {
-    "work": "Masum Değiliz",
-    "title": "Üç isim, iki ortaklık",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
+    "work": "Sarı Çizmeli Mehmet Ağa",
+    "artist": "Barış Manço",
+    "title": "Hesabı Mehmet Ağa’ya yazın",
     "claims": [
       {
-        "body": "Masum Değiliz’in sözlerini Sezen Aksu ile Meral Okay birlikte yazdı.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
+        "body": "Sarı Çizmeli Mehmet Ağa bir masal kahramanı gibi görünse de arkasında Kıbrıs’ta anlatılan bir hikâye var. Rivayete göre Mehmet Ağa, 19. yüzyılda yaşamış, Karamanlı bir Yörük Türkmeni’ydi. Osmanlı’nın iskân politikasıyla Kıbrıs’a gönderilen ailelerden biriydi. Kardeşleriyle birlikte Girne çevresine, Göçeri ya da Yörükler diye anılan köye yerleşti.",
+        "source": "https://www.haberturk.com/sari-cizmeli-mehmet-aga-hesabi-odedi-mi-baris-manco-nun-efsane-sarkisinin-ardinda-gercek-bir-hikaye-varmis-3866215"
       },
       {
-        "body": "Aksu beste için bu kez Uzay Heparı ile çalıştı. Düzenleme de Heparı’ya ait.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Adem Olan Anlar",
-    "title": "Aynı ikilinin bir sonraki şarkısı",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Kasette Masum Değiliz’in hemen ardından Adem Olan Anlar geliyor. İki bestenin altında da Sezen Aksu ve Uzay Heparı’nın imzası var.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
+        "body": "Hikâyenin kalbinde cömert bir alışkanlık yatıyor. Anlatılana göre köyün yoksulları dükkânlarda yiyip içtiğinde esnaf “Hesabı Mehmet Ağa’ya yazın” derdi. Mehmet Ağa da her hafta köye gelip borç defterlerini kapatırdı. Bu söz zamanla bir deyime dönüştü; bugün kimliği bilinmeyen cömert bir iyilikseveri anlatmak için kullanılıyor.",
+        "source": "https://www.haberturk.com/sari-cizmeli-mehmet-aga-hesabi-odedi-mi-baris-manco-nun-efsane-sarkisinin-ardinda-gercek-bir-hikaye-varmis-3866215"
       },
       {
-        "body": "Bu parçada sözler yalnızca Aksu’ya ait.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Deli Kızın Türküsü",
-    "title": "Adını albüme veren altı dakika",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Albümün adını taşıyan parça, kasetin A yüzünde dördüncü sırada. Altı dakika dokuz saniyeyle bu baskının en uzun kaydı.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
+        "body": "Barış Manço bu hikâyeyle 1970’li yıllarda Kıbrıs’a gittiğinde, yöre halkından dinleyerek tanıştı. Rivayete göre bakımsız kalmış bir mezarla karşılaştı; mezar daha sonra Manço’nun girişimiyle onarıldı. Hikâyeden doğan Sarı Çizmeli Mehmet Ağa şarkısı 1979’da yayımlandı. Anlatıların büyük kısmının rivayete dayandığını, yazılı bir belgeyle doğrulanmadığını da not etmek gerekiyor.",
+        "source": "https://www.haberturk.com/sari-cizmeli-mehmet-aga-hesabi-odedi-mi-baris-manco-nun-efsane-sarkisinin-ardinda-gercek-bir-hikaye-varmis-3866215"
       },
       {
-        "body": "Sezen Aksu ve Bülent Özdemir’in bestesini Uzay Heparı düzenledi.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Kalbim Ege’de Kaldı",
-    "title": "Ege’den fasla uzanan söz ortaklığı",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Kalbim Ege’de Kaldı ile onu izleyen Dert Faslı’nın sözlerinde aynı üç isim buluşuyor. Sezen Aksu, Şehrazat ve Yelda Karataş.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Kalbim Ege’de Kaldı’nın hem bestesi hem düzenlemesi Attila Özdemiroğlu’na ait.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Dert Faslı",
-    "title": "Bir yüzde iki ayrı çalgı",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Levent Yüksel, Masum Değiliz’de basgitar ve kontrbas çalıyor. Aynı kasetin A yüzünü kapatan Dert Faslı’nda ise cümbüşle karşımıza çıkıyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Dert Faslı’nın bestesinde Özkan Uğur ile Sezen Aksu birlikte çalıştı.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Tenna",
-    "title": "Kaseti çevirince",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Kasetin ikinci yüzü Nâzım Hikmet’in sözleri ve Onno Tunç’un bestesiyle açılıyor. Bu parçanın adı Tenna.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Sertab Erener soprano, Ercan Irmak ney partisiyle kayıtta yer alıyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Dua",
-    "title": "Neyin izinden",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Tenna’dan Dua’ya geçtiğimizde neyde yine Ercan Irmak var. Bu kez bağlamayı Levent Yüksel, elektro gitarı Erkan Oğur çalıyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Düzenlemeyi Uzay Heparı ile Attila Özdemiroğlu birlikte yaptı.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Gözlerine Göz Değmiş",
-    "title": "Besteci, basçı ve udi",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Levent Yüksel bu kayıtta iki çalgıyla, basgitar ve udla yer alıyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Aynı zamanda Sezen Aksu ile birlikte parçanın bestecisi. Düzenlemeyi ise Fuat Güner yaptı.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Homini, Pufidi, Tumba",
-    "title": "İki parça, aynı süre",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Gözlerine Göz Değmiş ile hemen sonrasındaki Homini, Pufidi, Tumba bu baskıda dörder dakika üçer saniye sürüyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "İkinci kayıtta klarnet, kanun, ud ve keman için Halil Karaduman ve Saz Arkadaşları anılıyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Aşkları da Vururlar",
-    "title": "Kapanıştan önceki gitar",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Kasetin sondan ikinci parçasında gitarı Erkan Oğur çalıyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Sezen Aksu ve Yelda Karataş’ın sözlerine müziği yazan Aşkın Arsunan aynı zamanda düzenlemeyi üstlendi.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Küçüğüm",
-    "title": "Son şarkının piyanosu",
-    "release": "c5174cb8-6f82-4fb6-8344-332f999a5987",
-    "claims": [
-      {
-        "body": "Kasetin B yüzü, söz ve müziği Sezen Aksu’ya ait Küçüğüm ile sona eriyor.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      },
-      {
-        "body": "Parçanın düzenlemesini yapan Uzay Heparı aynı zamanda kayıttaki piyanist.",
-        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
-      }
-    ]
-  },
-  {
-    "work": "Hadi Bakalım",
-    "title": "Gülümse’nin ilk sesi",
-    "release": "71b3d38d-542d-46ea-b39d-d710f7388907",
-    "claims": [
-      {
-        "body": "Albümün adını veren Gülümse dördüncü sırada. Açılış ise Hadi Bakalım’a ayrılmış.",
-        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
-      },
-      {
-        "body": "Bu açılışta Aysel Gürel’in sözleriyle Onno Tunç’un bestesi buluşuyor.",
-        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
-      }
-    ]
-  },
-  {
-    "work": "Vazgeçtim",
-    "title": "Altıncı parçanın iki imzası",
-    "release": "71b3d38d-542d-46ea-b39d-d710f7388907",
-    "claims": [
-      {
-        "body": "Sezen Aksu’nun seslendirdiği Vazgeçtim’in bestecisi Ara Dinkjian. Sözleri Aksu yazdı.",
-        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
-      },
-      {
-        "body": "Gülümse’de bu kayıt Güllerim Soldu ile Her Şeyi Yak arasında yer alıyor.",
-        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
+        "body": "SesAtlası’ndaki kayıt, Manço’nun aynı adı taşıyan albümünün açılış şarkısı ve dört dakika yirmi sekiz saniye sürüyor. MusicBrainz bu albümü 1977 tarihli olarak listeliyor; Habertürk ise şarkının 1979’da yayımlandığını yazıyor, yani kaynaklar arasında bir tarih farkı var. Albümde Gesi Bağları, Çoban Yıldızı, Nick the Chopper ve Âşık Veysel’in Uzun İnce Bir Yoldayım türküsünün Manço yorumu da yer alıyor.",
+        "source": "https://musicbrainz.org/release/e7c5711e-b178-4ec4-9808-0812fae0d1b7"
       }
     ]
   },
   {
     "work": "Dönence",
-    "title": "Bir albümün sonu, bir diğerinin başlangıcı",
-    "release": "da625a37-0cbb-4d66-bb86-e6c8caaa38c8",
+    "artist": "Barış Manço",
+    "title": "Hiç buluşmayan iki enlem",
     "claims": [
       {
-        "body": "Dönence, Sözüm Meclisten Dışarı’nın son sırasında. Bu kaydın süresi altı dakika elli saniye.",
+        "body": "Dönence, Barış Manço’nun en bilinen şarkılarından biri. Şarkının adını Manço kendisi açıklamıştı: “Dönence dünyanın iki ayrı kutbundaki enlemlerdir ve hiçbir zaman birlikte olamazlar.” Yeni Asır’daki bir yazı, Manço’nun şarkılarıyla büyüyen kuşakları anlatırken bunu tek cümleyle özetliyor: “Dönence’yi bilmeyen yoktur.”",
+        "source": "https://www.yeniasir.com.tr/cumartesi/2025/02/15/modern-zamanlarin-ozani-baris-manco"
+      },
+      {
+        "body": "Şarkı, Manço ile Kurtalan Ekspres’in 1981’de çıkardığı dördüncü albüm Sözüm Meclisten Dışarı’da yer aldı. Sözlerini Barış Manço yazdı; müziği grubun üyeleri Celal Güven, Ahmet Güvenç ve Nejat Tekdal birlikte besteledi. Türkçe Vikipedi, Gülpembe ile Dönence’yi albümün en büyük hitleri olarak anıyor. Şarkı yıllar içinde Kenan Doğulu ve Teoman gibi farklı kuşaklardan sanatçılar tarafından da yeniden yorumlandı.",
+        "source": "https://tr.wikipedia.org/wiki/S%C3%B6z%C3%BCm_Meclisten_D%C4%B1%C5%9Far%C4%B1"
+      },
+      {
+        "body": "9 Nisan 1981’de yayımlanan albümde Dönence son şarkı olarak yer alıyor ve altı dakika elli saniye sürüyor.",
         "source": "https://musicbrainz.org/release/da625a37-0cbb-4d66-bb86-e6c8caaa38c8"
       },
       {
-        "body": "Live In Japan baskısında ise açılış Dönence’ye ait. Buradaki kayıt otuz dört saniye daha kısa.",
+        "body": "On beş yıl sonra şarkının yeri değişti. 1996’da yayımlanan Live In Japan albümü bu kez Dönence ile açılıyor. Sahnedeki yorum, stüdyo kaydından otuz dört saniye daha kısa.",
         "source": "https://musicbrainz.org/release/c03bb1b6-c4f1-4cca-bc03-d7164e212bb0"
       }
     ]
   },
   {
-    "work": "Gülpembe",
-    "title": "İki baskıda Gülpembe",
-    "release": "da625a37-0cbb-4d66-bb86-e6c8caaa38c8",
+    "work": "Neredesin Sen",
+    "artist": "Neşet Ertaş",
+    "title": "Sigara kâğıdına yazılan türkü",
     "claims": [
       {
-        "body": "Sözüm Meclisten Dışarı’nın altıncı parçası Gülpembe, bu baskıda dört dakika kırk sekiz saniye sürüyor.",
-        "source": "https://musicbrainz.org/release/da625a37-0cbb-4d66-bb86-e6c8caaa38c8"
+        "body": "Neşet Ertaş, Neredesin Sen’in nasıl yazıldığını kendisi anlatmıştı. 1960’lı yıllarda TRT sanatçılarıyla birlikte Almanya’ya gitti. Bir otomobili vardı ama ehliyeti yoktu. Dönüş yolunda bir kaza oldu ve Ertaş üç ay hapis yattı. Hapiste ne kâğıt ne kalem verdiler.",
+        "source": "https://www.cnnturk.com/kultur-sanat/muzik/nese-dert-ask-neset-ertas-428274"
       },
       {
-        "body": "Live In Japan’da sekizinci sırada yer alan kayıt ise beş dakika otuz altı saniye.",
-        "source": "https://musicbrainz.org/release/c03bb1b6-c4f1-4cca-bc03-d7164e212bb0"
+        "body": "Ertaş da türkünün sözlerini eldeki tek malzemeyle yazdı: “Sigara kağıtlarının üzerine kibrit çöpünün barutlu kısmını tükürükle ıslatarak yazdım.” Ertaş’ın en bilinen türkülerinden biri olan Neredesin Sen, böylece bir hapishanede, sigara kâğıtları üzerinde doğdu.",
+        "source": "https://www.cnnturk.com/kultur-sanat/muzik/nese-dert-ask-neset-ertas-428274"
+      },
+      {
+        "body": "Ertaş 1938’de Kırşehir’in Çiçekdağı ilçesine bağlı Tırtıllı köyünde doğdu. Gençliğinde babası Muharrem Ertaş ile birlikte köy düğünlerinde saz çalıp türkü söyledi; babası için “Babamla ben aynı ruhun insanlarıyız” derdi. 1979’da tedavi için Almanya’daki kardeşinin yanına gitti ve uzun yıllar çocuklarıyla orada yaşadı. 25 Eylül 2012’de İzmir’de hayatını kaybetti.",
+        "source": "https://www.cnnturk.com/kultur-sanat/muzik/nese-dert-ask-neset-ertas-428274"
+      },
+      {
+        "body": "SesAtlası’ndaki kayıt, Ertaş’ın 7 Haziran 1999’da Kalan Müzik’ten çıkan Gönül Dağı albümünden. Albümün altıncı şarkısı olan Neredesin Sen beş dakika yirmi sekiz saniye sürüyor; aynı albümde Gönül Dağı, Kendim Ettim, Kendim Buldum ve Kızılırmak da var. Yani türkünün sigara kâğıtlarına yazılışıyla bu kayıt arasında otuz yılı aşkın bir zaman var.",
+        "source": "https://musicbrainz.org/release/2310aac8-c32b-4d8d-ba4d-4aa61c5d5484"
+      }
+    ]
+  },
+  {
+    "work": "Uzun İnce Bir Yoldayım",
+    "artist": "Barış Manço",
+    "title": "Âşık Veysel’in yolu",
+    "claims": [
+      {
+        "body": "Uzun İnce Bir Yoldayım, Âşık Veysel’in en sevilen türkülerinden biri. Veysel, Sivas’ın Şarkışla ilçesine bağlı Sivrialan köyünde doğdu. Doğum tarihi genellikle 25 Ekim 1894 olarak verilse de kesin gün tartışmalı.",
+        "source": "https://en.wikipedia.org/wiki/%C3%82%C5%9F%C4%B1k_Veysel"
+      },
+      {
+        "body": "Veysel yedi yaşından itibaren görme engelliydi. 1901 kışında Sivas’ta çiçek hastalığı salgını çıktı. Hastalık sol gözünü kör etti, sağ gözü de giderek zayıfladı. Sağ gözünü nasıl kaybettiğini farklı zamanlarda farklı anlattı: 1964’teki bir TRT röportajında kazara bir üvendireyi, 1936 ve 1969’daki söyleşilerinde ise 1906’da bir ineğin boynuzunu suçladı. Bu iki anlatıdan hangisinin doğru olduğu bilinmiyor.",
+        "source": "https://en.wikipedia.org/wiki/%C3%82%C5%9F%C4%B1k_Veysel"
+      },
+      {
+        "body": "Gözlerini kaybeden Veysel, dünyayı sazı ve sözüyle anlatan bir halk ozanı oldu. Uzun İnce Bir Yoldayım, onun en çok bilinen türküleri arasında sayılıyor ve kuşaktan kuşağa farklı sanatçılarca yeniden yorumlandı. Veysel 21 Mart 1973’te, doğduğu köy Sivrialan’da 78 yaşında hayatını kaybetti.",
+        "source": "https://en.wikipedia.org/wiki/%C3%82%C5%9F%C4%B1k_Veysel"
+      },
+      {
+        "body": "SesAtlası’ndaki kayıt, türkünün Barış Manço yorumu. Manço türküyü 1977 tarihli Sarı Çizmeli Mehmet Ağa albümüne aldı; albümün sondan bir önceki şarkısı olan kayıt dört dakika yirmi dört saniye sürüyor. Aynı albümde Gesi Bağları ve Çoban Yıldızı da yer alıyor.",
+        "source": "https://musicbrainz.org/release/e7c5711e-b178-4ec4-9808-0812fae0d1b7"
+      }
+    ]
+  },
+  {
+    "work": "Vardar Ovası",
+    "artist": "Müzeyyen Senar",
+    "title": "Erzurum’da bile söylenen Rumeli türküsü",
+    "claims": [
+      {
+        "body": "Vardar Ovası, Mustafa Kemal Atatürk’ün en sevdiği türküler arasında anılan bir Rumeli türküsü. Mazhar Müfit Kansu, Milli Mücadele yıllarında, Erzurum Kongresi günlerinde bile Atatürk’ün Vardar Ovası’nı söylemeyi hiç ihmal etmediğini yazar.",
+        "source": "https://www.cumhuriyet.com.tr/cumhuriyet-pazar/rumeli-nin-sesi-milli-mucadele-nin-neferi-2432944"
+      },
+      {
+        "body": "Bu bağlılığın nedeni, Rumeli türkülerinin Atatürk için taşıdığı anlamda yatıyor. Cumhuriyet’teki yazının ifadesiyle: “Rumeli türküleri, onun çocukluğu ve gençliğinin, kısacası geçmişinin sesidir.” Yazı, bu özlemi bir anıyla da anlatıyor: 1937’de Yalova’da bahçede çalışan bir işçinin söylediği Rumeli türküsünü dinleyen Atatürk, işçinin Rumelili olduğunu öğrenince yalnızca “Memleket hasreti” demiş.",
+        "source": "https://www.cumhuriyet.com.tr/cumhuriyet-pazar/rumeli-nin-sesi-milli-mucadele-nin-neferi-2432944"
+      },
+      {
+        "body": "Rumeli türkülerinin kayda geçmesinde de bu çevreden isimler rol oynadı. 1884’te Selanik’te doğan, Erzurum ve Sivas kongrelerinde Atatürk’ün yanında bulunan Ali Şevket Öndersev, 1939’da Muzaffer Sarısözen ile birlikte Rumeli türkülerini notaya aldı.",
+        "source": "https://www.cumhuriyet.com.tr/cumhuriyet-pazar/rumeli-nin-sesi-milli-mucadele-nin-neferi-2432944"
+      },
+      {
+        "body": "SesAtlası’ndaki kayıt, Müzeyyen Senar’ın 1998’de yayımlanan Müzeyyen Senar ile “Bir Ömre Bedel” albümünden. Albümde Senar; Tarkan, Sezen Aksu, Ajda Pekkan, Levent Yüksel, Nilüfer ve Şebnem Ferah gibi farklı kuşaklardan isimlerle düetler yapıyor. Vardar Ovası albümün altıncı şarkısı ve dört dakika sürüyor.",
+        "source": "https://musicbrainz.org/release/0c3b1e12-ea4a-4787-bd0b-6c4034ad456a"
+      }
+    ]
+  },
+  {
+    "work": "Seni Kimler Aldı",
+    "artist": "Sezen Aksu",
+    "title": "Almancaya uzanan bir şarkı",
+    "claims": [
+      {
+        "body": "Seni Kimler Aldı’nın hikâyesi Türkiye’nin sınırlarının ötesine uzanıyor. Sezen Aksu, Alman rock şarkıcısı Udo Lindenberg ile yıllar önce tanıştı; ikili 1989’da birlikte çalıştı. Renk dergisine göre Aksu, Seni Kimler Aldı’yı Türkçe besteledi ve ardından Lindenberg için Almancaya çevirdi. Şarkı, “Kalbimde bir bıçak” anlamına gelen Messer in mein Herz adıyla Lindenberg’in 1990 tarihli Benjamin albümünde yayımlandı. Lindenberg ayrıca Aksu’nun Belalım şarkısının bir bölümünü Türkçe söyledi.",
+        "source": "https://renk-magazin.de/en/udo-lindenberg-sing-turkish-now/"
+      },
+      {
+        "body": "Şarkının Türkçe hâli bir yıl sonra, Aksu’nun 1991 tarihli Gülümse albümünün dokuzuncu şarkısı olarak yayımlandı ve üç dakika yirmi sekiz saniye sürüyor. Yayın tarihlerine bakılırsa, şarkının Almanca hâli Türkçesinden önce plağa geçti.",
+        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
+      },
+      {
+        "body": "Türkçe Vikipedi ise şarkının bestesine dair farklı bir hikâye anlatıyor. Buna göre sözler Aksu’ya ait, ancak Aksu şarkının müziği konusunda uzun süreli ortağı Onno Tunç ile anlaşamayınca besteyi ve düzenlemeyi Fuat Güner yaptı. Şarkının klibi 30 Mayıs 1992’de yayımlandı. Besteci bilgisi kaynaklar arasında farklı olduğundan, editörün bu noktayı ayrıca doğrulaması gerekiyor.",
+        "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse"
       }
     ]
   },
   {
     "work": "Bir Derdim Var",
-    "title": "Cambaz’dan Re’ye",
-    "release": "7af6881e-8249-4824-b352-b38f642b6c85",
+    "artist": "mor ve ötesi",
+    "title": "Bir filmden doğan yılın şarkısı",
     "claims": [
       {
-        "body": "Dünya Yalan Söylüyor’da Bir Derdim Var, Cambaz ile Re’nin arasına yerleştirilmiş.",
-        "source": "https://musicbrainz.org/release/7af6881e-8249-4824-b352-b38f642b6c85"
+        "body": "Bir Derdim Var’ın hikâyesi bir filmle başlıyor. mor ve ötesi, Çağan Irmak’ın yazıp yönettiği Mustafa Hakkında Her Şey filminin müziklerini yaptı. Filmde Fikret Kuşkan, her işinde mükemmeli arayan reklamcı Mustafa’yı; Nejat İşler ise sıradan bir taksi şoförü olan Fikret’i canlandırıyor. Mustafa’nın eşi, Fikret’le birlikteyken geçirdiği bir kazada hayatını kaybeder; Mustafa da ikisinin ilişkisini öğrenmek için Fikret’i bir dağ evine götürür.",
+        "source": "https://tr.wikipedia.org/wiki/Mustafa_Hakk%C4%B1nda_Her_%C5%9Eey"
       },
       {
-        "body": "Üçlü içinde en kısa kayıt, üç dakika yirmi dört saniyelik Bir Derdim Var.",
+        "body": "Şarkı filmin müziği olarak duyuldu ve grubun Dünya Yalan Söylüyor albümünden çıkan üçüncü single oldu. 2004’te 41. Antalya Altın Portakal Film Festivali’nde En İyi Film Şarkısı ödülünü kazandı. Albüm daha sonra Blue Jean dergisi tarafından tüm zamanların en iyi Türk rock albümü seçildi. Grup 2008’de Eurovision Şarkı Yarışması’nda Türkiye’yi kendi yazdıkları Deli şarkısıyla temsil etti ve 138 puanla yedinci oldu.",
+        "source": "https://tr.wikipedia.org/wiki/Mor_ve_%C3%B6tesi"
+      },
+      {
+        "body": "Dünya Yalan Söylüyor 16 Nisan 2004’te yayımlandı ve yapımcılığını Tarkan Gözübüyük üstlendi. Bir Derdim Var albümde iki kez çalıyor: son şarkının ardından gelen birkaç dakikalık sessizliğin sonunda, şarkının uzatılmış ve sözsüz bir versiyonu gizli parça olarak başlıyor.",
+        "source": "https://en.wikipedia.org/wiki/D%C3%BCnya_Yalan_S%C3%B6yl%C3%BCyor"
+      },
+      {
+        "body": "Albümde Bir Derdim Var, Cambaz ile Re’nin arasında üçüncü sırada yer alıyor ve üç dakika yirmi dört saniye sürüyor.",
         "source": "https://musicbrainz.org/release/7af6881e-8249-4824-b352-b38f642b6c85"
       }
     ]
   },
   {
-    "work": "Uyan",
-    "title": "Son sırada yirmi yedi dakika",
-    "release": "7af6881e-8249-4824-b352-b38f642b6c85",
+    "work": "Masum Değiliz",
+    "artist": "Sezen Aksu",
+    "title": "1993’ün aşk şarkısı olmayan şarkısı",
     "claims": [
       {
-        "body": "Dünya Yalan Söylüyor’un bu baskısında ilk dokuz kaydın her biri altı dakikadan kısa.",
-        "source": "https://musicbrainz.org/release/7af6881e-8249-4824-b352-b38f642b6c85"
+        "body": "Masum Değiliz, 1993’te Sezen Aksu’nun Deli Kızın Türküsü albümünde yayımlandı. Sözlerini Aksu, senarist ve oyuncu Meral Okay ile birlikte yazdı. Besteyi Aksu, albümün müzik yönetmeni Uzay Heparı ile paylaştı; düzenleme de Heparı’ya ait. Kayıtta basgitar ve kontrbası Levent Yüksel çalıyor. Kasette Masum Değiliz’in hemen ardından, yine Aksu ile Heparı’nın bestesi olan Adem Olan Anlar geliyor.",
+        "source": "https://musicbrainz.org/release/c5174cb8-6f82-4fb6-8344-332f999a5987"
       },
       {
-        "body": "Uyan adıyla listelenen son kayıt içinse yirmi yedi dakika yirmi altı saniye belirtilmiş. Bu süre albümdeki kayıt bölümüne ait.",
-        "source": "https://musicbrainz.org/release/7af6881e-8249-4824-b352-b38f642b6c85"
+        "body": "Şarkının çıktığı yıl Türkiye için karanlık bir yıldı. Gazeteci Yıldıray Oğur, 2022’de yazdığı bir yazıda 1993’ü faili meçhul cinayetlerin ve Sivas katliamının ülkeyi sarstığı bir yıl olarak hatırlatıyor ve şarkı için “Masum Değiliz elbette bir aşk şarkısı değildi” diyor. Oğur şarkıyı, o dönemin şiddetine dair bir söz olarak okuyor.",
+        "source": "https://serbestiyet.com/?p=81704"
+      },
+      {
+        "body": "Şarkının bestecilerinden Uzay Heparı, albümün on iki şarkısından sekizini düzenledi ve Masum Değiliz ile Adem Olan Anlar’ı besteledi. Albüm çıktıktan yaklaşık sekiz ay sonra, 20 Mayıs 1994’te İstanbul’da bir motosiklet kazası geçirdi ve on bir gün sonra, 31 Mayıs 1994’te 25 yaşında hayatını kaybetti.",
+        "source": "https://www.milliyet.com.tr/uzay-hepari-nin-hizli-yasa-genc-ol-felsefesine-cuk-oturan-hayat-oykusu-ve-trajik-olumu-molatik-8789/"
       }
     ]
   },
   {
-    "work": "Yıldızların Altında",
-    "title": "Adını ilk parçadan alan albüm",
-    "release": "3f42dd32-5eb4-41ae-b1d0-345b0007b9c6",
+    "work": "Gülümse",
+    "artist": "Sezen Aksu",
+    "title": "Bir sürgün şairin dizeleri",
     "claims": [
       {
-        "body": "Kargo’nun Yıldızların Altında albümünde aynı adı taşıyan şarkı ilk sırada.",
-        "source": "https://musicbrainz.org/release/3f42dd32-5eb4-41ae-b1d0-345b0007b9c6"
+        "body": "Gülümse’nin sözleri, Kemal Burkay’ın Hadi Gülümse adlı şiirine dayanıyor. Bu şiir ilk kez 1987’de Rahmi Saltuk tarafından, onun Hadi Gülümse albümü için bestelenmişti. Sezen Aksu’nun yorumu ise 1991’de, adını bu şarkıdan alan albümde yer aldı. Şarkının 9 Ağustos 1991’de yayımlanan siyah beyaz klibinde ağırlıkla Aksu’nun yüzü ve İstanbul’un gündelik hayatından görüntüler yer alıyor.",
+        "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse"
       },
       {
-        "body": "İki dakika elli sekiz saniyelik açılışı Sen Ağlama ve Öyle Sarhoş Olsam ki izliyor.",
-        "source": "https://musicbrainz.org/release/3f42dd32-5eb4-41ae-b1d0-345b0007b9c6"
+        "body": "Gülümse albümü Kasım 1990 ile Nisan 1991 arasında kaydedildi ve Türkçe Vikipedi’ye göre 2,5 milyon sattı.",
+        "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse"
+      },
+      {
+        "body": "Şarkı albümde dördüncü sırada, Ne Kavgam Bitti Ne Sevdam ile Güllerim Soldu arasında yer alıyor ve beş dakika üç saniye sürüyor. Albüm Hadi Bakalım ile açılıyor; Tutsak, Vazgeçtim, Her Şeyi Yak ve Seni Kimler Aldı da aynı albümde.",
+        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
+      },
+      {
+        "body": "Şarkının şairi Kemal Burkay, o yıllarda yurt dışında sürgünde yaşayan, kapatılmış Kürdistan Sosyalist Partisi’nin lideriydi. Aksu şarkıyı yıllar sonra da söylemeyi sürdürdü. 2002’de Diyarbakır’da HADEP’in izin verilen Nevruz mitinginde yaklaşık 500 bin kişiye Gülümse’yi ve diğer şarkılarını söyledi. Bu konser milliyetçi ve ulusalcı çevrelerden bölücülük suçlamalarına yol açtı.",
+        "source": "https://serbestiyet.com/?p=81704"
+      }
+    ]
+  },
+  {
+    "work": "Hadi Bakalım",
+    "artist": "Sezen Aksu",
+    "title": "Seçim meydanlarına inen ilk pop şarkısı",
+    "claims": [
+      {
+        "body": "Hadi Bakalım, Sezen Aksu’nun 29 Mayıs 1991’de Coşkun Plak’tan çıkan Gülümse albümünün açılış şarkısı. Sözlerini Aysel Gürel yazdı; müziği ve düzenlemesi Onno Tunç’a ait. Şarkı albüm listelerinin de şarkı listelerinin de zirvesine çıktı ve haftalarca orada kaldı. Türkçe Vikipedi, Hadi Bakalım’ın Türk pop müziğinin miladı olarak kabul edildiğini yazıyor.",
+        "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse"
+      },
+      {
+        "body": "Şarkının hikâyesi müzik listeleriyle sınırlı kalmadı. 20 Ekim 1991 genel seçimlerinde Mesut Yılmaz liderliğindeki Anavatan Partisi, Hadi Bakalım’ı sözlerini değiştirerek seçim şarkısı olarak kullandı. Böylece şarkı, Türkiye’de seçim kampanyasında kullanılan ilk pop şarkısı oldu. 1992’de Avrupa’da Polydor etiketiyle dört farklı versiyonu içeren bir single olarak da yayımlandı.",
+        "source": "https://tr.wikipedia.org/wiki/G%C3%BCl%C3%BCmse"
+      },
+      {
+        "body": "Şarkının klibi de dönemin gündemini taşıyordu. Aksu, Hadi Bakalım’ın klibini Körfez Savaşı’nın, Berlin Duvarı’nın yıkılışının ve savaş görüntülerinin eşliğinde çekti.",
+        "source": "https://serbestiyet.com/?p=81704"
+      },
+      {
+        "body": "Dört dakika elli altı saniye süren şarkının ardından albümde Tutsak ve Ne Kavgam Bitti Ne Sevdam geliyor; albüme adını veren Gülümse ise dördüncü sırada.",
+        "source": "https://musicbrainz.org/release/71b3d38d-542d-46ea-b39d-d710f7388907"
       }
     ]
   }
